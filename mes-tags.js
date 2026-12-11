@@ -39,6 +39,23 @@ shopHooks.viewItem = function (data) {
   });
 };
 
+/*  Ajout au panier */
+shopHooks.addToCart = function (data) {
+  var item = versItem(data.product);
+  item.item_variant = data.size;      // la taille choisie
+  item.price = data.unitPrice;        // le prix, flocage compris
+  item.quantity = data.quantity;      // la quantité ajoutée
+  dataLayer.push({ ecommerce: null });
+  dataLayer.push({
+    event: "add_to_cart",
+    ecommerce: {
+      currency: "EUR",
+      value: data.value,
+      items: [item]
+    }
+  });
+};
+
 shopHooks.beginCheckout = function (data) {
   dataLayer.push({ ecommerce: null });
   dataLayer.push({
